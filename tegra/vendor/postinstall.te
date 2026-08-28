@@ -3,4 +3,7 @@ allow postinstall bootloader_block_device:blk_file rw_file_perms;
 
 allowxperm postinstall bootloader_block_device:blk_file ioctl { BLKGETSIZE BLKPBSZGET HDIO_GETGEO };
 
+# Efivarfs
+r_dir_file(postinstall, sysfs_efivar)
+
 get_prop(postinstall, vendor_ota_prop)
